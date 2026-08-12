@@ -282,7 +282,3 @@ Untuk melakukan pengujian pipeline OCR, Anda dapat menaruh file gambar dokumen p
 Secara khusus, sub-folder `dataset/failed/` disiapkan untuk menguji ketahanan pipeline terhadap skema gagal (dokumen dengan distorsi ekstrim, blur parah, atau tidak mengandung dokumen sama sekali).
 
 ---
-
-## 📈 Lisensi & Kredit Rekayasa
-
-Dirancang & Diimplementasikan oleh Senior Computer Vision & Software Engineer.
