@@ -154,11 +154,16 @@ python scripts/generate_dataset.py
 pytest -v
 ```
 
-### 3. Jalankan Pemrosesan Batch via CLI
+### 3. Jalankan Pemrosesan Batch/Satuan via CLI
 
 ```bash
 # Proses folder dataset/good dan hasilkan JSON output serta gambar visualisasi debug
 python -m app.main process --input ./dataset/good --output ./outputs
+```
+
+```bash
+# Proses folder dataset/good/{nama_file.jpg} dan hasilkan JSON output serta gambar visualisasi debug
+python -m app.main process --input ./dataset/good/ktp1.jpg --output ./outputs
 ```
 
 ### 4. Jalankan Server API REST FastAPI
