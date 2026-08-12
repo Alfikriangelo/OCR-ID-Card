@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+ENV/
+env/
+
+# Build and Compilation
+cpp/build/
+*.so
+*.dll
+*.dylib
+*.pyd
+*.lib
+*.obj
+*.o
+*.a
+
+# IDEs and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# OCR Outputs and Logs
+outputs/
+*.log
