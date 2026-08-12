@@ -14,8 +14,6 @@ class KTPDocumentExtractor:
     NIK_REGEX = re.compile(r"\b\d{15,17}\b")
     RTRW_REGEX = re.compile(r"\b[0-9a-zA-Z]{1,3}\s*[\/\-iI1l\\\|]\s*[0-9a-zA-Z]{1,3}\b")
     DATE_REGEX = re.compile(r"\b\d{2}[-\/\.]\d{2}[-\/\.]\d{4}\b")
-    EMAIL_REGEX = re.compile(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}", re.IGNORECASE)
-    PHONE_REGEX = re.compile(r"(\+?\d{1,4}[\s\-]?)?(\(?\d{2,5}\)?[\s\-]?)?\d{3,4}[\s\-]?\d{3,5}", re.IGNORECASE)
 
     FIELD_ALIASES = {
         "nama": ["NAMA", "NANUA", "NAME", "NANIA", "NAMNA", "NAMM"],
@@ -122,11 +120,6 @@ class KTPDocumentExtractor:
         kewarganegaraan = self._clean_kewarganegaraan(kewarganegaraan, full_text)
         berlaku = self._clean_berlaku_hingga_value(berlaku)
 
-        # Fallbacks for general business card fields
-        email = self._extract_email(full_text)
-        phone = self._extract_phone(full_text)
-        company = self._extract_company(full_text, tokens)
-
         return ExtractedFields(
             nik=nik,
             nama=nama,
@@ -144,10 +137,6 @@ class KTPDocumentExtractor:
             berlaku_hingga=berlaku,
             provinsi=provinsi,
             kabupaten_kota=kabupaten_kota,
-            name=nama,
-            company=company,
-            email=email,
-            phone=phone,
         )
 
     def _group_tokens_into_lines(self, tokens: List[Dict[str, Any]]) -> List[str]:
@@ -630,25 +619,7 @@ class KTPDocumentExtractor:
                 return line.strip()
         return None
 
-    def _extract_email(self, full_text: str) -> Optional[str]:
-        match = self.EMAIL_REGEX.search(full_text)
-        return match.group(0).lower() if match else None
 
-    def _extract_phone(self, full_text: str) -> Optional[str]:
-        matches = self.PHONE_REGEX.finditer(full_text)
-        for m in matches:
-            digits = re.sub(r"\D", "", m.group(0))
-            if 8 <= len(digits) <= 15:
-                return m.group(0).strip()
-        return None
-
-    def _extract_company(self, full_text: str, tokens: List[Dict[str, Any]]) -> Optional[str]:
-        for kw in ["PT", "CV", "INC", "CORP", "LTD"]:
-            if kw in full_text.upper():
-                for t in tokens:
-                    if kw in t.get("text", "").upper():
-                        return t.get("text", "")
-        return None
 
 
 extractor = KTPDocumentExtractor()

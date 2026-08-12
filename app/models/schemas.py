@@ -30,11 +30,6 @@ class ExtractedFields(BaseModel):
     provinsi: Optional[str] = Field(None, description="Provinsi Header")
     kabupaten_kota: Optional[str] = Field(None, description="Kabupaten/Kota Header")
 
-    # Business Card Fields (Backward Compatibility)
-    name: Optional[str] = Field(None, description="Contact Name")
-    company: Optional[str] = Field(None, description="Company Name")
-    email: Optional[str] = Field(None, description="Email Address")
-    phone: Optional[str] = Field(None, description="Phone Number")
 
 
 
@@ -57,7 +52,7 @@ class ProcessResponse(BaseModel):
     """Standard output schema for single document processing."""
     success: bool = Field(..., description="Status flag indicating overall processing success")
     document_detected: bool = Field(..., description="Flag indicating if valid document quad was detected")
-    document_type: str = Field("business_card", description="Document type classification")
+    document_type: str = Field("e-ktp", description="Document type classification")
     rotation_angle: float = Field(0.0, description="Detected skew/rotation angle in degrees")
     processing_time_ms: float = Field(..., description="Total runtime in milliseconds")
     ocr_confidence: float = Field(0.0, description="Average OCR confidence score between 0.0 and 1.0")

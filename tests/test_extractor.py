@@ -31,15 +31,3 @@ def test_nama_and_gender_extraction():
     assert fields.agama == "KATOLIK"
 
 
-def test_email_and_phone_fallback():
-    """Verify extractor maintains backward compatibility for general document email/phone regex."""
-    ocr_payload = {
-        "text": "Contact Email: info@radya.digital Phone: +62-812-3456-7890",
-        "tokens": [
-            {"text": "info@radya.digital", "confidence": 0.95},
-            {"text": "+62-812-3456-7890", "confidence": 0.95},
-        ],
-    }
-    fields = extractor.extract_fields(ocr_payload)
-    assert fields.email == "info@radya.digital"
-    assert fields.phone is not None

@@ -101,7 +101,7 @@ class DocumentScannerPipeline:
         rot_angle = det_result["rotation_angle"]
 
         if debug:
-            det_overlay = draw_quad_overlay(image, corners, title="Business Card", confidence=conf)
+            det_overlay = draw_quad_overlay(image, corners, title="E-KTP", confidence=conf)
             save_debug_image(det_overlay, "04_document_detected", settings.DEBUG_DIR, output_prefix)
 
         # 3. Stage 2: Perspective Correction
@@ -172,7 +172,7 @@ class DocumentScannerPipeline:
         return ProcessResponse(
             success=True,
             document_detected=True,
-            document_type="business_card",
+            document_type="e-ktp",
             rotation_angle=rot_angle,
             processing_time_ms=round(total_ms, 2),
             ocr_confidence=round(ocr_res.get("confidence", 0.0), 2),
